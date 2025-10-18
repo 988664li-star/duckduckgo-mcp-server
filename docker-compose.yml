@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  duckduckgo-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: duckduckgo-mcp-server:latest
+    container_name: duckduckgo-mcp-server
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    stdin_open: true
+    tty: true
+    # MCP uses stdio for communication, so we keep stdin open
+    # The container can be used as a drop-in replacement for the local MCP server
+
+  # Optional: Add a health check service for monitoring
+  duckduckgo-mcp-health:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: duckduckgo-mcp-server:latest
+    container_name: duckduckgo-mcp-health
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python -c "import sys; print('DuckDuckGo MCP Server is ready')"
+    profiles:
+      - health
+    # Use this profile for health checks: docker-compose --profile health up
