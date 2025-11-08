@@ -2,6 +2,10 @@
 
 A Model Context Protocol (MCP) server that provides web search capabilities through DuckDuckGo with content fetching features.
 
+<a href="https://glama.ai/mcp/servers/@988664li-star/duckduckgo-mcp-server">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@988664li-star/duckduckgo-mcp-server/badge" alt="DuckDuckGo Server MCP server" />
+</a>
+
 ## Features
 
 - **Web Search**: Search DuckDuckGo with advanced rate limiting and result formatting
